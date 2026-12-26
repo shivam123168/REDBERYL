@@ -1,0 +1,32 @@
+C02. Device health summary API
+
+
+SQL:
+
+
+CREATE TABLE devices(
+    id PRIMARY KEY,
+    tenant_id INT
+)
+
+CREATE TABLE readings(
+    id  PRIMARY KEY,
+    recorded_at TIMESTAMP NOT NULL,
+    value INT NOT NULL,
+)
+
+
+SELECT
+    COUNT(r.id) AS `count`,
+    AVG(r.value) AS `average`,
+    MAX(r.value) AS `maximum`
+FROM devices AS d
+LEFT JOIN readings AS r
+    ON r.device_id = d.id
+   AND r.recorded_at >= ?
+   AND r.recorded_at < ?
+WHERE d.id = ?
+  AND d.tenant_id = ?;
+
+
+
